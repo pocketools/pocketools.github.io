@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<meta name="google-site-verification" content="8fYPcg-wCGu7f6c2J-1amOnyfo2uyeYdJ0PQANIvsDo" />
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Tools — Free Online Tools</title>
+<meta name="description" content="Strumenti online gratuiti e semplici per tutti. Free and simple online tools.">
+<style>
+:root {
+  --bg:#f7f8fa;
+  --surface:#fff;
+  --text:#17212b;
+  --muted:#75808c;
+  --border:#e7eaee;
+  --accent:#159c82;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,Arial,sans-serif;
+}
+header {
+  height:76px;
+  border-bottom:1px solid var(--border);
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 max(calc((100% - 1050px)/2),24px);
+}
+.logo {font-size:23px;font-weight:800;letter-spacing:-1px}
+.logo span {color:var(--accent)}
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+.lang {
+  border:1px solid var(--border);
+  background:white;
+  border-radius:9px;
+  padding:9px 13px;
+  font-weight:600;
+}
+main {max-width:1050px;margin:65px auto;padding:0 24px}
+.hero {text-align:center;margin-bottom:38px}
+.tag {
+  color:var(--accent);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+h1 {font-size:clamp(34px,6vw,52px);letter-spacing:-2px;margin:14px 0}
+.subtitle {color:var(--muted);font-size:16px}
+.search {
+  max-width:540px;
+  margin:28px auto;
+  position:relative;
+}
+.search input {
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px 18px;
+  outline:none;
+  background:white;
+}
+.search input:focus {border-color:var(--accent)}
+.section-title {font-size:17px;margin:35px 0 16px}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.tool {
+  background:white;
+  border:1px solid var(--border);
+  padding:22px;
+  border-radius:14px;
+  cursor:pointer;
+  transition:.2s;
+}
+.tool:hover {
+  border-color:var(--accent);
+  transform:translateY(-3px);
+}
+.tool-icon {font-size:25px;margin-bottom:15px}
+.tool h3 {font-size:15px;margin:0 0 7px}
+.tool p {font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+.panel {
+  display:none;
+  margin-top:28px;
+  background:white;
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:15px;
+}
+.panel.active {display:block}
+.panel h2 {margin-top:0;font-size:21px}
+.field {
+  display:block;
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin:12px 0;
+  background:white;
+}
+.action {
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:12px 18px;
+  font-weight:700;
+}
+.secondary {
+  background:#edf5f3;
+  color:#147e6b;
+  border:0;
+  border-radius:9px;
+  padding:11px 15px;
+}
+.result {
+  margin-top:16px;
+  padding:15px;
+  background:#f4f7f7;
+  border-radius:9px;
+  overflow-wrap:anywhere;
+}
+footer {
+  border-top:1px solid var(--border);
+  padding:30px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:70px;
+}
+[hidden] {display:none!important}
+@media(max-width:700px) {
+  .grid {grid-template-columns:repeat(2,1fr)}
+  main {margin-top:42px}
+}
+@media(max-width:420px) {
+  .grid {grid-template-columns:1fr}
+  header {padding:0 18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">pocket<span>tools.</span></div>
+  <div class="top-actions">
+    <button class="premium-button" onclick="showPremiumInfo()">✦ Premium</button>
+    <button class="lang" onclick="toggleLanguage()">EN / IT</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="tag">FREE ONLINE TOOLS</div>
+    <h1 data-it="Strumenti semplici. Gratis."
+        data-en="Simple tools. Always free.">
+      Strumenti semplici. Gratis.
+    </h1>
+    <p class="subtitle"
+       data-it="Tutto ciò che ti serve, in un unico posto."
+       data-en="Everything you need, in one place.">
+       Tutto ciò che ti serve, in un unico posto.
+    </p>
+    <div class="search">
+      <input id="search" placeholder="Cerca uno strumento..."
+      oninput="filterTools()">
+    </div>
+  </section>
+
+  <h2 class="section-title" data-it="Tutti gli strumenti"
+      data-en="All tools">Tutti gli strumenti</h2>
+
+  <section class="grid" id="grid">
+    <div class="tool" data-name="qr generator qr code">
+      <div class="tool-icon">▦</div>
+      <h3>QR Generator</h3>
+      <p data-it="Crea codici QR in pochi secondi."
+         data-en="Create QR codes in seconds.">
+         Crea codici QR in pochi secondi.</p>
+    </div>
+    <div class="tool" data-name="password generator">
+      <div class="tool-icon">⌑</div>
+      <h3>Password Generator</h3>
+      <p data-it="Genera password casuali e sicure."
+         data-en="Generate random secure passwords.">
+         Genera password casuali e sicure.</p>
+    </div>
+    <div class="tool" data-name="image compressor">
+      <div class="tool-icon">▧</div>
+      <h3>Image Compressor</h3>
+      <p data-it="Riduci il peso delle immagini."
+         data-en="Reduce image file sizes.">
+         Riduci il peso delle immagini.</p>
+    </div>
+    <div class="tool" data-name="text tools counter">
+      <div class="tool-icon">¶</div>
+      <h3>Text Tools</h3>
+      <p data-it="Conta parole, caratteri e righe."
+         data-en="Count words, characters and lines.">
+         Conta parole, caratteri e righe.</p>
+    </div>
+    <div class="tool" data-name="unit converter">
+      <div class="tool-icon">⇄</div>
+      <h3>Unit Converter</h3>
+      <p data-it="Converti misure e temperature."
+         data-en="Convert measurements and temperatures.">
+         Converti misure e temperature.</p>
+    </div>
+    <div class="tool" data-name="timer stopwatch">
+      <div class="tool-icon">◷</div>
+      <h3>Timer & Stopwatch</h3>
+      <p data-it="Gestisci tempo e cronometro."
+         data-en="Manage timers and stopwatch.">
+         Gestisci tempo e cronometro.</p>
+    </div>
+  </section>
+
+  <div class="premium-intro">
+    <div>
+      <h2 class="section-title" style="margin:0 0 6px" data-it="Pocket Tools Premium" data-en="Pocket Tools Premium">Pocket Tools Premium</h2>
+      <p data-it="Strumenti avanzati per chi vuole fare di più." data-en="Advanced tools for people who want to do more.">Strumenti avanzati per chi vuole fare di più.</p>
+    </div>
+    <span class="premium-tag">✦ PREMIUM</span>
+  </div>
+  <section class="grid" id="premiumGrid">
+    <div class="tool premium" onclick="openPremiumTool('Smart Dashboard')" data-name="smart dashboard analytics">
+      <div class="tool-icon">▦</div><h3>Smart Dashboard</h3>
+      <p data-it="Una panoramica delle tue attività, preferiti e strumenti recenti." data-en="An overview of your activity, favorites and recent tools.">Una panoramica delle tue attività, preferiti e strumenti recenti.</p>
+      <span class="premium-tag">✦ PREMIUM</span>
+    </div>
+    <div class="tool premium" onclick="openPremiumTool('QR Analytics')" data-name="qr analytics scans">
+      <div class="tool-icon">⌗</div><h3>QR Analytics</h3>
+      <p data-it="QR dinamici con statistiche e storico delle scansioni." data-en="Dynamic QR codes with scan statistics and history.">QR dinamici con statistiche e storico delle scansioni.</p>
+      <span class="premium-tag">✦ PREMIUM</span>
+    </div>
+    <div class="tool premium" onclick="openPremiumTool('Developer Toolkit')" data-name="developer toolkit json uuid base64">
+      <div class="tool-icon">⌘</div><h3>Developer Toolkit</h3>
+      <p data-it="Formatta JSON, genera UUID e codifica o decodifica Base64." data-en="Format JSON, generate UUIDs and encode or decode Base64.">Formatta JSON, genera UUID e codifica o decodifica Base64.</p>
+      <span class="premium-tag">✦ PREMIUM</span>
+    </div>
+    <div class="tool premium" onclick="openPremiumTool('File Inspector')" data-name="file inspector metadata">
+      <div class="tool-icon">▤</div><h3>File Inspector</h3>
+      <p data-it="Esamina formato, dimensioni e metadati dei tuoi file." data-en="Inspect file type, size and metadata.">Esamina formato, dimensioni e metadati dei tuoi file.</p>
+      <span class="premium-tag">✦ PREMIUM</span>
+    </div>
+  </section>
+
+  <section class="panel" id="panel">
+    <button class="secondary" onclick="closeTool()">← <span data-it="Indietro" data-en="Back">Indietro</span></button>
+    <div id="toolContent"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="premiumModal" onclick="if(event.target===this) closePremiumInfo()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="premiumTitle">
+    <h2 id="premiumTitle">Pocket Tools Premium</h2>
+    <p id="premiumMessage">Questa funzione farà parte del piano Premium. L'accesso e i pagamenti non sono ancora attivi: servirà collegare un backend sicuro e Stripe prima di vendere abbonamenti.</p>
+    <div class="modal-actions">
+      <button class="action" onclick="closePremiumInfo()">Ho capito</button>
+      <button class="secondary" onclick="closePremiumInfo()">Chiudi</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="logo">pocket<span>tools.</span></div>
+  <p>Free tools for everyone · Strumenti gratuiti per tutti</p>
+  © 2026 Pocket Tools
+</footer>
+
+<script>
+let lang="it";
+let timerInterval=null;
+let remaining=0;
+let stopwatchStart=0;
+let stopwatchElapsed=0;
+let stopwatchInterval=null;
+
+function toggleLanguage() {
+  lang=lang==="it"?"en":"it";
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-it]").forEach(el=>{
+    el.textContent=el.dataset[lang];
+  });
+  document.getElementById("search").placeholder=
+    lang==="it"?"Cerca uno strumento...":"Search tools...";
+  filterTools();
+}
+
+function filterTools() {
+  const q=document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll(".tool").forEach(el=>{
+    el.hidden=!el.dataset.name.includes(q) &&
+      !el.textContent.toLowerCase().includes(q);
+  });
+}
+
+function showPremiumInfo(){
+  document.getElementById("premiumModal").classList.add("open");
+}
+function closePremiumInfo(){
+  document.getElementById("premiumModal").classList.remove("open");
+}
+function openPremiumTool(name){
+  document.getElementById("premiumTitle").textContent=name;
+  document.getElementById("premiumMessage").textContent=
+    "Questo strumento è riservato a Pocket Tools Premium. Login, verifica dell'abbonamento e pagamenti non sono ancora collegati: verranno attivati con un backend sicuro e Stripe. Questa schermata è solo informativa e non simula un pagamento.";
+  showPremiumInfo();
+}
+
+const panel=document.getElementById("panel");
+const content=document.getElementById("toolContent");
+
+document.querySelectorAll("#grid .tool").forEach((el,i)=>{
+  el.onclick=()=>openTool(i);
+});
+
+function closeTool(){
+  panel.classList.remove("active");
+  if(timerInterval) clearInterval(timerInterval);
+  if(stopwatchInterval) clearInterval(stopwatchInterval);
+}
+
+function openTool(i) {
+  panel.classList.add("active");
+  content.innerHTML="";
+
+  const titles=[
+    "QR Generator","Password Generator",
+    "Image Compressor","Text Tools",
+    "Unit Converter","Timer & Stopwatch"
+  ];
+
+  content.innerHTML="<h2>"+titles[i]+"</h2>";
+
+  if(i===0) qrTool();
+  if(i===1) passwordTool();
+  if(i===2) imageTool();
+  if(i===3) textTool();
+  if(i===4) unitTool();
+  if(i===5) timerTool();
+
+  panel.scrollIntoView({behavior:"smooth"});
+}
+
+function qrTool(){
+  content.innerHTML+=`
+    <input class="field" id="qrInput" placeholder="Inserisci testo o URL">
+    <button class="action" onclick="makeQR()">Generate QR</button>
+    <div class="result" id="qrResult"></div>`;
+
+  const script=document.createElement("script");
+  script.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+  document.head.appendChild(script);
+}
+
+function makeQR(){
+  const value=document.getElementById("qrInput").value;
+  if(!value) return alert("Inserisci un testo o URL.");
+  if(typeof QRCode==="undefined") return alert("Attendi il caricamento della libreria QR.");
+  const result=document.getElementById("qrResult");
+  result.innerHTML="";
+  new QRCode(result,{text:value,width:200,height:200});
+}
+
+function passwordTool(){
+  content.innerHTML+=`
+    <label>Lunghezza / Length</label>
+    <input class="field" type="number" id="passLength" min="8" max="64" value="20">
+    <label><input type="checkbox" id="symbols" checked> Simboli / Symbols</label>
+    <br><br>
+    <button class="action" onclick="makePassword()">Generate</button>
+    <div class="result" id="passResult"></div>
+    <button class="secondary" onclick="copyPassword()">Copy</button>`;
+}
+
+function makePassword(){
+  const n=Math.max(8,Math.min(64,Number(document.getElementById("passLength").value)||20));
+  let chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+  if(document.getElementById("symbols").checked) chars+="!@#$%&*_-+=";
+  const bytes=new Uint8Array(n);
+  crypto.getRandomValues(bytes);
+  window.generatedPassword=Array.from(bytes,b=>chars[b%chars.length]).join("");
+  document.getElementById("passResult").textContent=window.generatedPassword;
+}
+
+function copyPassword(){
+  if(window.generatedPassword) navigator.clipboard.writeText(window.generatedPassword);
+}
+
+function imageTool(){
+  content.innerHTML+=`
+    <input class="field" type="file" id="imageFile" accept="image/*">
+    <label>Qualità / Quality</label>
+    <input class="field" id="quality" type="range" min="20" max="95" value="75">
+    <button class="action" onclick="compressImage()">Compress</button>
+    <div class="result" id="imageResult"></div>`;
+}
+
+function compressImage(){
+  const file=document.getElementById("imageFile").files[0];
+  if(!file) return alert("Seleziona un'immagine.");
+  const img=new Image();
+  const url=URL.createObjectURL(file);
+  img.onload=()=>{
+    const canvas=document.createElement("canvas");
+    canvas.width=img.width;
+    canvas.height=img.height;
+    canvas.getContext("2d").drawImage(img,0,0);
+    canvas.toBlob(blob=>{
+      const output=URL.createObjectURL(blob);
+      const result=document.getElementById("imageResult");
+      const a=document.createElement("a");
+      a.href=output;
+      a.download="compressed.jpg";
+      a.textContent="Download compressed image";
+      result.innerHTML="Original: "+(file.size/1024).toFixed(1)+" KB<br>New: "+(blob.size/1024).toFixed(1)+" KB<br>";
+      result.appendChild(a);
+      URL.revokeObjectURL(url);
+    },"image/jpeg",Number(document.getElementById("quality").value)/100);
+  };
+  img.src=url;
+}
+
+function textTool(){
+  content.innerHTML+=`
+    <textarea class="field" id="textInput" rows="7"
+      placeholder="Scrivi o incolla il tuo testo..."></textarea>
+    <div class="result" id="textResult">0 parole · 0 caratteri · 0 righe</div>`;
+  document.getElementById("textInput").oninput=()=>{
+    const v=document.getElementById("textInput").value;
+    const words=v.trim()?v.trim().split(/\s+/).length:0;
+    document.getElementById("textResult").textContent=
+      words+" parole · "+v.length+" caratteri · "+(v?v.split("\n").length:0)+" righe";
+  };
+}
+
+function unitTool(){
+  content.innerHTML+=`
+    <select class="field" id="unitType" onchange="convertUnits()">
+      <option value="length">Lunghezza / Length</option>
+      <option value="weight">Peso / Weight</option>
+      <option value="temp">Temperatura / Temperature</option>
+    </select>
+    <input class="field" type="number" id="unitValue" value="1" oninput="convertUnits()">
+    <select class="field" id="unitFrom" onchange="convertUnits()"></select>
+    <div class="result" id="unitResult"></div>`;
+  convertUnits();
+}
+
+function convertUnits(){
+  const type=document.getElementById("unitType").value;
+  const units={
+    length:["Metri","Chilometri","Centimetri","Miglia"],
+    weight:["Chilogrammi","Grammi","Libbre"],
+    temp:["Celsius","Fahrenheit"]
+  };
+  const factors={
+    length:[1,1000,0.01,1609.344],
+    weight:[1,0.001,0.453592],
+  };
+  const select=document.getElementById("unitFrom");
+  const old=select.value;
+  select.innerHTML="";
+  units[type].forEach((u,i)=>{
+    const option=document.createElement("option");
+    option.value=i;option.textContent=u;select.appendChild(option);
+  });
+  select.value=old<units[type].length?old:0;
+  const value=Number(document.getElementById("unitValue").value)||0;
+  const from=Number(select.value);
+  let result;
+  if(type==="temp"){
+    const c=from===0?value:(value-32)*5/9;
+    result=from===0?c*9/5+32:c;
+  } else {
+    result=value*factors[type][from];
+    result/=factors[type][1];
+  }
+  document.getElementById("unitResult").textContent=
+    "Result: "+result.toLocaleString(undefined,{maximumFractionDigits:5})+
+    " "+(type==="length"?(from===0?"km":from===1?"m":from===2?"m":"miles"):type==="weight"?"converted":"°");
+}
+
+function timerTool(){
+  content.innerHTML+=`
+    <div class="result" id="timerDisplay" style="font-size:35px;text-align:center">00:00</div>
+    <input class="field" id="timerMinutes" type="number" min="0" max="999" value="1" placeholder="Minutes">
+    <button class="action" onclick="startTimer()">Start</button>
+    <button class="secondary" onclick="stopTimer()">Stop / Reset</button>
+    <hr>
+    <div class="result" id="stopwatchDisplay" style="font-size:30px;text-align:center">00:00.0</div>
+    <button class="action" onclick="startStopwatch()">Start stopwatch</button>
+    <button class="secondary" onclick="stopStopwatch()">Stop</button>
+    <button class="secondary" onclick="resetStopwatch()">Reset</button>`;
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  remaining=Math.max(0,Number(document.getElementById("timerMinutes").value))*60;
+  showTimer();
+  timerInterval=setInterval(()=>{
+    if(remaining>0) remaining--;
+    showTimer();
+    if(remaining===0){
+      clearInterval(timerInterval);
+      alert("Timer finished!");
+    }
+  },1000);
+}
+function showTimer(){
+  document.getElementById("timerDisplay").textContent=
+    String(Math.floor(remaining/60)).padStart(2,"0")+":"+
+    String(remaining%60).padStart(2,"0");
+}
+function stopTimer(){
+  clearInterval(timerInterval);
+  remaining=0;
+  if(document.getElementById("timerDisplay")) showTimer();
+}
+function startStopwatch(){
+  if(stopwatchInterval) return;
+  stopwatchStart=Date.now()-stopwatchElapsed;
+  stopwatchInterval=setInterval(()=>{
+    stopwatchElapsed=Date.now()-stopwatchStart;
+    const s=stopwatchElapsed/1000;
+    document.getElementById("stopwatchDisplay").textContent=
+      String(Math.floor(s/60)).padStart(2,"0")+":"+
+      String(Math.floor(s%60)).padStart(2,"0")+"."+
+      Math.floor((s%1)*10);
+  },100);
+}
+function stopStopwatch(){
+  clearInterval(stopwatchInterval);
+  stopwatchInterval=null;
+}
+function resetStopwatch(){
+  stopStopwatch();stopwatchElapsed=0;
+  const el=document.getElementById("stopwatchDisplay");
+  if(el) el.textContent="00:00.0";
+}
+</script>
+</body>
+</html>
