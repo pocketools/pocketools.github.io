@@ -3,6 +3,11 @@
 <html lang="it">
 <meta name="google-site-verification" content="8fYPcg-wCGu7f6c2J-1amOnyfo2uyeYdJ0PQANIvsDo" />
 <head>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#159c82">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pocket Tools">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pocket Tools — Free Online Tools</title>
@@ -18,6 +23,13 @@
 }
 * {box-sizing:border-box}
 body {
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script>
   margin:0;
   background:var(--bg);
   color:var(--text);
