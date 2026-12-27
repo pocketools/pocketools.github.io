@@ -152,7 +152,10 @@ footer {
 
 <header>
   <div class="logo">pocket<span>tools.</span></div>
-  <button class="lang" onclick="toggleLanguage()">EN / IT</button>
+  <div class="top-actions">
+    <button class="premium-button" onclick="showPremiumInfo()">✦ Premium</button>
+    <button class="lang" onclick="toggleLanguage()">EN / IT</button>
+  </div>
 </header>
 
 <main>
@@ -221,11 +224,52 @@ footer {
     </div>
   </section>
 
+  <div class="premium-intro">
+    <div>
+      <h2 class="section-title" style="margin:0 0 6px" data-it="Pocket Tools Premium" data-en="Pocket Tools Premium">Pocket Tools Premium</h2>
+      <p data-it="Strumenti avanzati per chi vuole fare di più." data-en="Advanced tools for people who want to do more.">Strumenti avanzati per chi vuole fare di più.</p>
+    </div>
+    <span class="premium-tag">✦ PREMIUM</span>
+  </div>
+  <section class="grid" id="premiumGrid">
+    <div class="tool premium" onclick="openPremiumTool('Smart Dashboard')" data-name="smart dashboard analytics">
+      <div class="tool-icon">▦</div><h3>Smart Dashboard</h3>
+      <p data-it="Una panoramica delle tue attività, preferiti e strumenti recenti." data-en="An overview of your activity, favorites and recent tools.">Una panoramica delle tue attività, preferiti e strumenti recenti.</p>
+      <span class="premium-tag">✦ PREMIUM</span>
+    </div>
+    <div class="tool premium" onclick="openPremiumTool('QR Analytics')" data-name="qr analytics scans">
+      <div class="tool-icon">⌗</div><h3>QR Analytics</h3>
+      <p data-it="QR dinamici con statistiche e storico delle scansioni." data-en="Dynamic QR codes with scan statistics and history.">QR dinamici con statistiche e storico delle scansioni.</p>
+      <span class="premium-tag">✦ PREMIUM</span>
+    </div>
+    <div class="tool premium" onclick="openPremiumTool('Developer Toolkit')" data-name="developer toolkit json uuid base64">
+      <div class="tool-icon">⌘</div><h3>Developer Toolkit</h3>
+      <p data-it="Formatta JSON, genera UUID e codifica o decodifica Base64." data-en="Format JSON, generate UUIDs and encode or decode Base64.">Formatta JSON, genera UUID e codifica o decodifica Base64.</p>
+      <span class="premium-tag">✦ PREMIUM</span>
+    </div>
+    <div class="tool premium" onclick="openPremiumTool('File Inspector')" data-name="file inspector metadata">
+      <div class="tool-icon">▤</div><h3>File Inspector</h3>
+      <p data-it="Esamina formato, dimensioni e metadati dei tuoi file." data-en="Inspect file type, size and metadata.">Esamina formato, dimensioni e metadati dei tuoi file.</p>
+      <span class="premium-tag">✦ PREMIUM</span>
+    </div>
+  </section>
+
   <section class="panel" id="panel">
     <button class="secondary" onclick="closeTool()">← <span data-it="Indietro" data-en="Back">Indietro</span></button>
     <div id="toolContent"></div>
   </section>
 </main>
+
+<div class="modal-backdrop" id="premiumModal" onclick="if(event.target===this) closePremiumInfo()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="premiumTitle">
+    <h2 id="premiumTitle">Pocket Tools Premium</h2>
+    <p id="premiumMessage">Questa funzione farà parte del piano Premium. L'accesso e i pagamenti non sono ancora attivi: servirà collegare un backend sicuro e Stripe prima di vendere abbonamenti.</p>
+    <div class="modal-actions">
+      <button class="action" onclick="closePremiumInfo()">Ho capito</button>
+      <button class="secondary" onclick="closePremiumInfo()">Chiudi</button>
+    </div>
+  </div>
+</div>
 
 <footer>
   <div class="logo">pocket<span>tools.</span></div>
@@ -260,10 +304,23 @@ function filterTools() {
   });
 }
 
+function showPremiumInfo(){
+  document.getElementById("premiumModal").classList.add("open");
+}
+function closePremiumInfo(){
+  document.getElementById("premiumModal").classList.remove("open");
+}
+function openPremiumTool(name){
+  document.getElementById("premiumTitle").textContent=name;
+  document.getElementById("premiumMessage").textContent=
+    "Questo strumento è riservato a Pocket Tools Premium. Login, verifica dell'abbonamento e pagamenti non sono ancora collegati: verranno attivati con un backend sicuro e Stripe. Questa schermata è solo informativa e non simula un pagamento.";
+  showPremiumInfo();
+}
+
 const panel=document.getElementById("panel");
 const content=document.getElementById("toolContent");
 
-document.querySelectorAll(".tool").forEach((el,i)=>{
+document.querySelectorAll("#grid .tool").forEach((el,i)=>{
   el.onclick=()=>openTool(i);
 });
 
