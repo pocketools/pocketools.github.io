@@ -1,0 +1,26 @@
+
+{
+  "id": "./",
+  "name": "Pocket Tools",
+  "short_name": "Pocket Tools",
+  "description": "Strumenti online semplici e gratuiti",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#159c82",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
